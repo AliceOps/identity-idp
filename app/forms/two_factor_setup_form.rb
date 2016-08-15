@@ -1,18 +1,18 @@
 class TwoFactorSetupForm
   include ActiveModel::Model
-  include FormMobileValidator
+  include FormPhoneValidator
 
-  attr_accessor :mobile
+  attr_accessor :phone
 
   def initialize(user)
     @user = user
   end
 
   def submit(params)
-    formatted_mobile = params[:mobile].phony_formatted(
+    formatted_phone = params[:phone].phony_formatted(
       format: :international, normalize: :US, spaces: ' '
     )
-    self.mobile = formatted_mobile
+    self.phone = formatted_phone
 
     valid?
   end
