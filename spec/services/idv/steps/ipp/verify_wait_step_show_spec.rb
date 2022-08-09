@@ -78,6 +78,12 @@ describe Idv::Steps::Ipp::VerifyWaitStepShow do
       )
     end
 
+    it 'clears pii from session' do
+      step.call
+
+      expect(flow_session[:pii_from_user]).to be_blank
+    end
+
     context 'when there is no document capture session ID' do
       let(:flow_session) do
         {
